@@ -18,6 +18,8 @@ bash <(curl -Ls https://raw.githubusercontent.com/Assute/vmess/main/install.sh)
 
 安装过程中会在节点信息（协议、地址、端口、UUID、链接）之后，紧接着打印对应节点链接的二维码。装完、以后每次 `v2ray info` / `v2ray add`，也都会带上二维码。
 
+已安装后再次执行同一条安装命令，不再提示“已安装”，而是直接进入 `v2ray` 菜单（带参数时仍提示用 `v2ray reinstall` 重装）。
+
 # 改了哪里
 
 - `src/core.sh`：`info()` 打印完节点链接后调用 `qr_block "$is_url"`；`v2ray qr` 复用同一套输出。

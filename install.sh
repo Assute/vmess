@@ -395,8 +395,9 @@ QR_EOF
 # main
 main() {
 
-    # check old version
+    # 已安装: 无参数时直接进入菜单, 不再提示重装
     [[ -f $is_sh_bin && -d $is_core_dir/bin && -d $is_sh_dir && -d $is_conf_dir ]] && {
+        [[ $# == 0 ]] && exec $is_sh_bin main
         err "检测到脚本已安装, 如需重装请使用${green} ${is_core} reinstall ${none}命令."
     }
 
